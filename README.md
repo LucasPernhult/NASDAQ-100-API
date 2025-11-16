@@ -8,6 +8,7 @@ A lightweight REST API for scraping and serving NASDAQ-100 company data. This se
 
 1. Install Python 3.8 or higher
 2. Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -15,28 +16,33 @@ pip install -r requirements.txt
 ### Running the API
 
 Start the API server:
+
 ```bash
 python start_api.py
 ```
 
-The API will be available at `http://localhost:8000`
+The API will be available at `http://localhost:7654`
 
 ## API Endpoints
 
 ### Health & Status
+
 - `GET /health` - Check if the API is running
 - `GET /api/v1/status` - Get detailed API status
 
 ### Company Data
+
 - `GET /api/v1/companies` - List all NASDAQ-100 companies
 - `GET /api/v1/companies/{symbol}` - Get data for a specific company
 - `GET /api/v1/companies/search?q={query}` - Search companies by name or symbol
 
 ### Data Management
+
 - `POST /api/v1/scrape` - Trigger a fresh data scrape from Yahoo Finance
 - `GET /api/v1/scrape/status` - Check the status of ongoing scrape operation
 
 ### API Documentation
+
 - `GET /docs` - Interactive Swagger UI documentation
 - `GET /redoc` - Alternative ReDoc documentation
 
@@ -67,6 +73,7 @@ scraping-nasdaq-100/
 ## File Descriptions
 
 ### API Files (`/api`)
+
 - **main.py** - Initializes the FastAPI application, configures CORS, and registers all routes
 - **dependencies.py** - Provides shared dependencies like scraper instances for dependency injection
 - **middleware/cors.py** - Handles Cross-Origin Resource Sharing for browser requests
@@ -76,6 +83,7 @@ scraping-nasdaq-100/
 - **routes/health.py** - Provides health check and status endpoints
 
 ### Scraping Logic (`/src`)
+
 - **core/scraper.py** - Main orchestrator that coordinates the entire scraping process
 - **core/symbols.py** - Manages NASDAQ-100 symbol list and validation
 - **models/stock.py** - Defines the Stock data model with all company attributes
@@ -86,34 +94,40 @@ scraping-nasdaq-100/
 - **validators/stock_validator.py** - Validates scraped data integrity
 
 ### Data Files (`/data`)
+
 - **cleaned_nasdaq_data.json** - Final processed company data ready for API consumption
 - **clean_symbols.txt** - List of valid NASDAQ-100 ticker symbols (one per line)
 - **.nasdaq_cache.json** - Temporary cache to avoid redundant scraping
 
 ### Root Files
+
 - **start_api.py** - Entry point that starts the FastAPI server with Uvicorn
 - **requirements.txt** - Lists all Python packages needed (fastapi, uvicorn, yfinance, etc.)
 
 ## Basic Usage Examples
 
 ### Get all companies
+
 ```bash
-curl http://localhost:8000/api/v1/companies
+curl http://localhost:7654/api/v1/companies
 ```
 
 ### Get specific company
+
 ```bash
-curl http://localhost:8000/api/v1/companies/AAPL
+curl http://localhost:7654/api/v1/companies/AAPL
 ```
 
 ### Search companies
+
 ```bash
-curl http://localhost:8000/api/v1/companies/search?q=microsoft
+curl http://localhost:7654/api/v1/companies/search?q=microsoft
 ```
 
 ### Trigger fresh data scrape
+
 ```bash
-curl -X POST http://localhost:8000/api/v1/scrape
+curl -X POST http://localhost:7654/api/v1/scrape
 ```
 
 ## Requirements
